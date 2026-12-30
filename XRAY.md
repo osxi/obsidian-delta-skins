@@ -6,21 +6,7 @@ A smoked-black electronic chassis, visible graphite shielding, copper flex cable
 
 The artwork is original procedural illustration informed by publicly described hardware components. It is **not** a teardown photograph, an exact engineering drawing, or a claim to depict every component's precise position. The device does not physically become transparent. The original aspect-ratio-preserving game windows necessarily conceal much of the artwork in Max layouts.
 
-## X-Ray Dark — Duo GBA pilot
-
-A heavier, cooler smoke tint subdues the hardware artwork, rather than dimming the whole skin. Opaque high-contrast controls are identical to the regular X-Ray treatment. Dark installs alongside regular X-Ray with its own identifier, and both files include portrait and landscape.
-
-| Device | Standard | Max |
-| --- | --- | --- |
-| iPhone Duo inner | [Download](skins/Obsidian-XRay-Dark-GBA-Duo-Inner.deltaskin?raw=true) | [Download](skins/Obsidian-XRay-Dark-GBA-Duo-Inner-Max.deltaskin?raw=true) |
-
-#### iPhone Duo — Dark portrait
-
-![Duo GBA Dark portrait](previews/Obsidian-XRay-Dark-GBA-Duo-Portrait-Preview.png)
-
-#### iPhone Duo — Dark landscape
-
-![Duo GBA Dark landscape](previews/Obsidian-XRay-Dark-GBA-Duo-Landscape-Preview.png)
+Prefer a more subdued chassis? **[Obsidian X-Ray Dark](XRAY-DARK.md)** is now available for every layout and installs independently.
 
 ## Nintendo DS — portrait
 
@@ -97,11 +83,11 @@ With the [repository dependencies](README.md#build-from-source) installed:
 
 ```sh
 python xray.py
-python xray.py --tone dark --system gba --device duo
+python xray.py --tone dark
 python -m unittest discover -s tests -v
 ```
 
-The generator reads the existing Noir layout manifests and creates unique X-Ray identifiers. To regenerate the regular X-Ray layout manifests after changes to Noir, run `python xray.py --sync-layouts`. Add `--sync-layouts` to the Dark pilot command to regenerate its manifests. Generated downloads and previews go to `build/` unless an output path is specified.
+The generator reads the existing Noir layout manifests and creates unique X-Ray identifiers. To regenerate the regular X-Ray layout manifests after changes to Noir, run `python xray.py --sync-layouts`. Add `--sync-layouts` to the Dark command to regenerate its manifests. Generated downloads and previews go to `build/` unless an output path is specified.
 
 ## Artwork and references
 

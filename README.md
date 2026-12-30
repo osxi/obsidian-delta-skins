@@ -7,7 +7,10 @@ Uncropped game screens, recessed bezels, graphite controls, and no unnecessary b
 ## Colorways
 
 - **Obsidian Noir** — the original matte-black skins below.
-- **[Obsidian X-Ray](XRAY.md)** — smoked translucent hardware artwork, with separate downloads for every layout. Includes the higher-contrast control treatment and a Duo GBA Dark pilot.
+- **[Obsidian X-Ray](XRAY.md)** — smoked translucent hardware artwork, with higher-contrast controls.
+- **[Obsidian X-Ray Dark](XRAY-DARK.md)** — heavier, cooler smoke tint with the same high-contrast controls; complete matching catalogue.
+
+Each colorway offers the same 20 skin layouts, for 60 downloads total. Colorways install independently.
 
 ## Nintendo DS
 

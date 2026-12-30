@@ -21,7 +21,7 @@ class XRayTests(unittest.TestCase):
         cls.addClassCleanup(cls.tmp.cleanup)
         cls.generated=Path(cls.tmp.name)
         build_xray(cls.generated)
-        build_xray(cls.generated,system="gba",tone="dark",target_device="duo")
+        build_xray(cls.generated,tone="dark")
 
     def verify_archive(self,path,original,expected):
         device=device_for(expected)
@@ -92,15 +92,13 @@ class XRayTests(unittest.TestCase):
                 crop=canvases[0][y:y+h,x:x+w,:3]
                 self.assertGreater(int(crop.max()),200)
 
-    def test_dark_pilot(self):
+    def test_dark_archives(self):
         """Dark has the same controls, a separate identity, and a darker chassis."""
-        d=DEVICES[1]
-        standard=XRayRenderer(d).base()
-        dark=XRayDarkRenderer(d).base()
-        self.assertLess(np.asarray(dark)[:,:,:3].mean(),np.asarray(standard)[:,:,:3].mean()*.8)
-        for stem,original in original_layouts("gba"):
-            if "Duo" not in stem:
-                continue
+        for d in DEVICES:
+            standard=XRayRenderer(d).base()
+            dark=XRayDarkRenderer(d).base()
+            self.assertLess(np.asarray(dark)[:,:,:3].mean(),np.asarray(standard)[:,:,:3].mean()*.8)
+        for stem,original in original_layouts():
             variant,expected=colorway_config(stem,original,"dark")
             _,regular=colorway_config(stem,original)
             self.assertNotEqual(expected["identifier"],regular["identifier"])
