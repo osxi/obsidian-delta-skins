@@ -1,11 +1,145 @@
 {
-  "name": "Obsidian DS · Mini 8 · Landscape Balanced Max",
+  "name": "Obsidian DS · Mini 8 · Balanced Max",
   "identifier": "com.osxi.obsidian.ds.mini.landscape.balanced.max",
   "gameTypeIdentifier": "com.rileytestut.delta.game.ds",
   "debug": false,
   "representations": {
     "ipad": {
       "standard": {
+        "portrait": {
+          "assets": {
+            "resizable": "portrait.pdf"
+          },
+          "items": [
+            {
+              "inputs": {
+                "x": "touchScreenX",
+                "y": "touchScreenY"
+              },
+              "frame": {
+                "x": 18.0,
+                "y": 596.0,
+                "width": 720.0,
+                "height": 540.0
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "select"
+              ],
+              "frame": {
+                "x": 127.0,
+                "y": 563.0,
+                "width": 92.0,
+                "height": 28.0
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "menu"
+              ],
+              "frame": {
+                "x": 344.0,
+                "y": 563.0,
+                "width": 68.0,
+                "height": 28.0
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "start"
+              ],
+              "frame": {
+                "x": 537.0,
+                "y": 563.0,
+                "width": 92.0,
+                "height": 28.0
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "toggleFastForward"
+              ],
+              "frame": {
+                "x": 448.0,
+                "y": 563.0,
+                "width": 33.0,
+                "height": 28.0
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            }
+          ],
+          "mappingSize": {
+            "width": 756,
+            "height": 1158
+          },
+          "extendedEdges": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "screens": [
+            {
+              "inputFrame": {
+                "x": 0,
+                "y": 0,
+                "width": 256,
+                "height": 192
+              },
+              "outputFrame": {
+                "x": 18.0,
+                "y": 18.0,
+                "width": 720.0,
+                "height": 540.0
+              }
+            },
+            {
+              "inputFrame": {
+                "x": 0,
+                "y": 192,
+                "width": 256,
+                "height": 192
+              },
+              "outputFrame": {
+                "x": 18.0,
+                "y": 596.0,
+                "width": 720.0,
+                "height": 540.0
+              }
+            }
+          ],
+          "translucent": false
+        },
         "landscape": {
           "assets": {
             "resizable": "landscape.pdf"

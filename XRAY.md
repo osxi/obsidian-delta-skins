@@ -1,23 +1,18 @@
 # Obsidian X-Ray
 
-A smoked-black electronic chassis, visible graphite shielding, copper flex cables, battery cells, mounting screws, cameras and circuit boards beneath opaque, high-contrast graphite control surfaces. The original Noir screen positions, aspect ratios, touch mappings and utility controls are unchanged. X-Ray installs independently alongside Noir.
+A smoked-black electronic chassis, visible graphite shielding, copper flex cables, battery cells, mounting screws, cameras and circuit boards beneath opaque, high-contrast graphite control surfaces. The Noir screen positions, aspect ratios, touch mappings and utility controls are shared across colorways. X-Ray installs independently alongside Noir.
 
-**Validation:** includes the higher-contrast control treatment based on Duo GBA real-device feedback. The component artwork is locally subdued behind the controls. All shipped layouts pass the independent geometry audit. The Standard DS portrait A/Y buttons were moved outward slightly, on both Noir and X-Ray, to eliminate overlapping rectangular touch targets (screens and button sizes are unchanged). Other layouts retain their original mappings. Further device testing is welcome.
+**Validation:** includes the higher-contrast control treatment based on Duo GBA real-device feedback. The component artwork is locally subdued behind the controls. All shipped layouts pass the independent geometry audit. The Standard DS portrait A/Y buttons were moved outward slightly, on both Noir and X-Ray, to eliminate overlapping rectangular touch targets (screens and button sizes are unchanged). The fold-aligned Duo Standard portrait layouts inherit the geometry tested on X-Ray Dark; all landscape mappings and other portrait mappings remain unchanged. Further device testing is welcome.
 
 The artwork is original procedural illustration informed by publicly described hardware components. It is **not** a teardown photograph, an exact engineering drawing, or a claim to depict every component's precise position. The device does not physically become transparent. The original aspect-ratio-preserving game windows necessarily conceal much of the artwork in Max layouts.
 
 Prefer a more subdued chassis? **[Obsidian X-Ray Dark](XRAY-DARK.md)** is now available for every layout and installs independently.
 
-## Nintendo DS — portrait
+## Nintendo DS — portrait + landscape
 
-| Device | Standard | Max |
-| --- | --- | --- |
-| iPad mini 8 | [Download](skins/Obsidian-XRay-DS-Mini8.deltaskin?raw=true) | [Download](skins/Obsidian-XRay-DS-Mini8-Max.deltaskin?raw=true) |
-| iPhone Duo inner | [Download](skins/Obsidian-XRay-DS-Duo-Inner.deltaskin?raw=true) | [Download](skins/Obsidian-XRay-DS-Duo-Inner-Max.deltaskin?raw=true) |
+Each download bundles both orientations. Balanced has equal displays; Main prioritizes the top display; Touch prioritizes the lower display in landscape. Duo Standard uses a fold-centered gap in portrait, with Main's larger top display and the shared Balanced/Touch equal-screen geometry. Mini and Max retain their original portrait layouts. The screen-swap control is available in landscape on supported Delta builds.
 
-## Nintendo DS — landscape
-
-Balanced places equal-sized windows side by side; Main prioritizes the top display; Touch prioritizes the lower touchscreen. The original screen-swap button is preserved (requires a Delta build that supports it).
+Legacy portrait-only files are unchanged at their original URLs. Re-import a bundled skin and select it for both orientations; existing landscape identifiers are retained.
 
 | Device | Layout | Standard | Max |
 | --- | --- | --- | --- |
@@ -63,7 +58,7 @@ All labeled windows are game-display placeholders. The images below are grouped 
 
 #### Nintendo DS — portrait
 
-![iPhone Duo inner display Nintendo DS Portrait X-Ray skins](previews/Obsidian-XRay-DS-Duo-Portrait-Preview.png)
+![iPhone Duo inner display Nintendo DS Portrait X-Ray skins](previews/Obsidian-XRay-DS-Duo-Fold-Portrait-Preview.png)
 
 #### Nintendo DS — landscape
 
@@ -100,3 +95,4 @@ All illustrations are generated independently by `xray.py`; no third-party photo
 - [iFixit iPhone Duo teardown](https://www.ifixit.com/News/119895/iphone-duo-teardown)
 
 See [LICENSE](LICENSE). This independent project is not affiliated with Apple, Nintendo, Delta, or iFixit.
+
