@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render and package the Obsidian Nintendo DS skins from their layout manifests."""
+"""Render and package the Obsidian Nintendo DS and GBA skins from their layout manifests."""
 from __future__ import annotations
 
 import argparse
@@ -155,6 +155,12 @@ class Renderer:
             positions, width, height = ([-19,2],18,14) if self.device.duo else ([-14,3],14,11)
             for dx in positions:
                 d.polygon([(cx+dx,cy-height),(cx+dx+width,cy),(cx+dx,cy+height)],fill=(157,159,161,255))
+        elif name == "reverseScreens":
+            # Opposing arrows, matching Obsidian's monochrome menu/fast-forward glyphs.
+            half, dy, arrow = (22, 10, 9) if self.device.duo else (18, 8, 7)
+            ink = (165,167,169,255)
+            d.line([(cx-half,cy-dy),(cx+half,cy-dy),(cx+half-arrow,cy-dy-arrow)],fill=ink,width=3)
+            d.line([(cx+half,cy+dy),(cx-half,cy+dy),(cx-half+arrow,cy+dy+arrow)],fill=ink,width=3)
         else:
             face = name in ("a","b","x","y")
             size = (39 if face else 29 if len(name)>1 else 36) if self.device.duo else (32 if face else 24 if len(name)>1 else 29)
@@ -163,8 +169,8 @@ class Renderer:
     def pixel_box(self, frame):
         return tuple(round(frame[k] * self.device.scale) for k in ("x", "y", "width", "height"))
 
-    def render(self, data, maximum):
-        rep = representation(data)
+    def render(self, data, maximum, orientation="portrait"):
+        rep = representation(data, orientation)
         image = self.base()
         for item in rep["items"]:
             inputs = item["inputs"]
@@ -188,15 +194,15 @@ class Renderer:
             for yy in range(y+16,y+h,32):
                 d.line((x,yy,x+w-1,yy),fill=(16,23,30,255))
             dy, size, dy2, size2 = (-19,44,43,32) if self.device.duo else (-15,36,39,26)
-            label(d,(x+w//2,y+h//2+dy),["TOP DISPLAY","TOUCH DISPLAY"][i],size,(117,134,151,255),False)
+            label(d,(x+w//2,y+h//2+dy),("GAME DISPLAY" if len(screens)==1 else ["TOP DISPLAY","TOUCH DISPLAY"][i]),size,(117,134,151,255),False)
             label(d,(x+w//2,y+h//2+dy2),f"{w} × {h} pixels",size2,(78,95,110,255),False)
         bg.alpha_composite(image)
         return bg
 
 
-def representation(data):
+def representation(data, orientation="portrait"):
     family = next(iter(data["representations"].values()))
-    return next(iter(family.values()))["portrait"]
+    return next(iter(family.values()))[orientation]
 
 
 def package(path, data, image):
@@ -242,12 +248,16 @@ def build(device, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device",choices=["all","mini","duo"],default="all")
+    parser.add_argument("--system", choices=["ds"], default="ds")
     parser.add_argument("--output",type=Path,default=ROOT/"build",
                         help="Output directory (default: build/; shipped skins are not overwritten)")
     args = parser.parse_args()
     for device in DEVICES:
         if args.device in ("all",device.name):
-            build(device,args.output)
+            from expansion import build_expansion
+            if args.system in ("all","ds"):
+                build(device,args.output)
+            build_expansion(device,args.output,args.system)
 
 
 if __name__ == "__main__":

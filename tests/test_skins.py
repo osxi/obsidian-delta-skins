@@ -120,7 +120,8 @@ class SkinTests(unittest.TestCase):
                     self.assertLess(np.mean(np.abs(released.astype(np.int16)-regenerated.astype(np.int16))),0.1)
 
     def test_previews(self):
-        for path in sorted((ROOT/"previews").glob("*.png")):
+        for path in sorted((self.generated/"previews").glob("*.png")):
+            path = ROOT/"previews"/path.name
             with self.subTest(preview=path.name):
                 with Image.open(path) as a, Image.open(self.generated/"previews"/path.name) as b:
                     self.assertEqual(a.size,b.size)

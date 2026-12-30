@@ -1,40 +1,59 @@
 # Obsidian — Delta skins
 
-Textured matte-black controller skins for the [Delta emulator](https://deltaemulator.com/), designed to make the most of the iPad mini (8th generation) and the iPhone Duo's inner display.
+Textured matte-black controller skins for the [Delta emulator](https://deltaemulator.com/), designed to make the most of the iPad mini (8th generation) and iPhone Duo inner display.
 
-Two equal, uncropped 4:3 Nintendo DS screens. Recessed bezels, graphite controls and no unnecessary branding. Each device has a **Standard** edition for touch controls and a **Max** edition for a physical controller.
+Uncropped game screens, recessed bezels, graphite controls, and no unnecessary branding. **Standard** editions include on-screen gamepad controls; **Max** editions prioritize game display area for physical controllers.
 
-## Downloads
+## Nintendo DS
 
-| Device | Standard (touch controls) | Max (controller) |
-| --- | --- | --- |
-| iPad mini 8 | [Download](https://github.com/osxi/obsidian-delta-skins/raw/refs/heads/main/skins/Obsidian-DS-Mini8.deltaskin) | [Download](https://github.com/osxi/obsidian-delta-skins/raw/refs/heads/main/skins/Obsidian-DS-Mini8-Max.deltaskin) |
-| iPhone Duo (inner display) | [Download](https://github.com/osxi/obsidian-delta-skins/raw/refs/heads/main/skins/Obsidian-DS-Duo-Inner.deltaskin) | [Download](https://github.com/osxi/obsidian-delta-skins/raw/refs/heads/main/skins/Obsidian-DS-Duo-Inner-Max.deltaskin) |
+### Portrait (device-tested)
 
-Both editions retain the DS lower touchscreen, Delta menu, Start, Select and fast-forward controls. Max omits the D-pad, face buttons and shoulder buttons to expose more screen area.
+| Device | Layout | Standard (touch controls) | Max (controller) |
+| --- | --- | --- | --- |
+| iPad mini 8 | Balanced | [Download](skins/Obsidian-DS-Mini8.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Mini8-Max.deltaskin?raw=true) |
+| iPhone Duo (inner) | Balanced | [Download](skins/Obsidian-DS-Duo-Inner.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Duo-Inner-Max.deltaskin?raw=true) |
 
-## Preview
 
-### iPad mini 8
+![iPad mini portrait layouts](previews/Obsidian-DS-Preview.png)
 
-![Obsidian Standard and Max layouts for iPad mini 8](previews/Obsidian-DS-Preview.png)
+![Duo inner portrait layouts](previews/Obsidian-DS-Duo-Preview.png)
 
-### iPhone Duo — inner display
+### Landscape (new; device testing pending)
 
-![Obsidian Standard and Max layouts for iPhone Duo](previews/Obsidian-DS-Duo-Preview.png)
+- **Balanced:** two equally sized screens.
+- **Main:** larger top display on the left, smaller touch display on the right.
+- **Touch:** larger lower/touch display on the left, smaller top display on the right.
+- All landscape editions include a screen-swap button (opposing arrows). Delta must support the `reverseScreens` input; where available, enable **Settings → Experimental Features → Reverse Controller Skin Screens**. If the function is unavailable on your build, select Main or Touch directly instead.
 
-The labeled screen openings in these previews are placeholders; the installed skins display the actual game.
+| Device | Layout | Standard | Max |
+| --- | --- | --- | --- |
+| iPad mini 8 | Balanced | [Download](skins/Obsidian-DS-Mini8-Landscape-Balanced.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Mini8-Landscape-Balanced-Max.deltaskin?raw=true) |
+| iPad mini 8 | Main | [Download](skins/Obsidian-DS-Mini8-Landscape-Main.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Mini8-Landscape-Main-Max.deltaskin?raw=true) |
+| iPad mini 8 | Touch | [Download](skins/Obsidian-DS-Mini8-Landscape-Touch.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Mini8-Landscape-Touch-Max.deltaskin?raw=true) |
+| iPhone Duo (inner) | Balanced | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Balanced.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Balanced-Max.deltaskin?raw=true) |
+| iPhone Duo (inner) | Main | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Main.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Main-Max.deltaskin?raw=true) |
+| iPhone Duo (inner) | Touch | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Touch.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Touch-Max.deltaskin?raw=true) |
+
+
+![iPad mini landscape layouts](previews/Obsidian-DS-Mini8-Landscape-Preview.png)
+
+![Duo inner landscape layouts](previews/Obsidian-DS-Duo-Landscape-Preview.png)
+
+All DS editions retain the lower touchscreen, Delta menu, Start, Select and fast-forward. The labeled windows in the previews are placeholders for the actual game.
+
 
 ## Installation
 
 1. Download the appropriate `.deltaskin` file to your device.
 2. Open it in Files, then share/open it with Delta.
-3. In Delta, open **Settings → Controller Skins → Nintendo DS**, then select Obsidian for the portrait layout. On Duo, choose the inner-display layout.
+3. In Delta, open **Settings → Controller Skins**, choose the console, and select Obsidian for the appropriate orientation. On Duo, use the inner-display layout.
 4. For Max, connect and configure your physical controller in Delta.
 
-The skins are designed for full-screen portrait play; the Duo edition targets its fully unfolded inner display. No landscape, outer-display, or Split View layouts are included.
+The skins target full-screen play. DS portrait and landscape files install separately, so selecting a landscape skin does not replace an existing portrait skin. No outer-display or Split View layout is included.
 
 ## Layout specifications
+
+DS portrait geometry:
 
 | Device / edition | Each DS screen | Target scale | Game display area |
 | --- | ---: | ---: | ---: |
@@ -43,13 +62,15 @@ The skins are designed for full-screen portrait play; the Duo edition targets it
 | iPhone Duo — Standard | 1536 × 1152 | 6× | 70.6% |
 | iPhone Duo — Max | 1680 × 1260 | 6.5625× | 84.4% |
 
-These figures describe the artwork and frame geometry against each device's advertised physical resolution (1512 × 2316 and 1878 × 2670, respectively). Actual pixel scaling can differ with Delta's rendering pipeline, system scaling, safe areas and emulator settings. Display area measures the combined rectangular game screens, not the controller or bezel.
+Landscape geometry is documented in the corresponding previews and JSON manifests.
+
+These figures describe artwork and frame geometry against each device's physical resolution (1512 × 2316 and 1878 × 2670). Actual scaling can differ with Delta's rendering pipeline, system scaling, safe areas and emulator settings. Display area measures the rectangular game screens, not controls or bezels.
 
 ## Build from source
 
-The texture and button artwork are procedurally rendered by Python; the JSON files in `layouts/` are the Delta mapping manifests and the source of truth for screen and input positions. Each skin is a ZIP with `info.json` and a transparent, resizable PDF asset.
+The texture and buttons are procedurally rendered by Python. Layout JSON files contain the Delta mapping manifests. Each skin is a ZIP containing `info.json` and transparent, resizable PDF assets.
 
-Requirements: Python 3.11 or newer and the DejaVu Sans regular and bold fonts. On Debian/Ubuntu, use `sudo apt install fonts-dejavu-core`. On other systems, ensure the fonts are discoverable or set `OBSIDIAN_FONT_DIR` to the directory containing `DejaVuSans.ttf` and `DejaVuSans-Bold.ttf`.
+Requirements: Python 3.11 or newer and DejaVu Sans regular and bold fonts. On Debian/Ubuntu, use `sudo apt install fonts-dejavu-core`. On other systems, ensure the fonts are discoverable or set `OBSIDIAN_FONT_DIR` to the directory containing `DejaVuSans.ttf` and `DejaVuSans-Bold.ttf`.
 
 ```sh
 python -m venv .venv
@@ -59,7 +80,7 @@ python generate.py
 python -m unittest discover -s tests -v
 ```
 
-The generator writes to `build/skins/` and `build/previews/` by default; it does not overwrite the checked-in, tested downloads. Pass `--device mini` or `--device duo` to build only one pair, or `--output PATH` for a different destination. The regenerated skins match the checked-in manifests and artwork; ZIP/PDF metadata and font rasterization may vary across environments.
+The generator writes to `build/skins/` and `build/previews/` by default; it does not overwrite the checked-in downloads. Use `--device mini` or `--device duo` to restrict the target, or `--output PATH` for a different destination. Regenerated skins match the checked-in manifests and artwork; ZIP/PDF metadata and font rasterization may vary across environments.
 
 ## License
 
