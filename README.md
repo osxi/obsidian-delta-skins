@@ -42,6 +42,21 @@ Uncropped game screens, recessed bezels, graphite controls, and no unnecessary b
 All DS editions retain the lower touchscreen, Delta menu, Start, Select and fast-forward. The labeled windows in the previews are placeholders for the actual game.
 
 
+## Game Boy Advance (preview; device testing pending)
+
+Each download supports **both portrait and landscape**. Standard has a D-pad, A/B, L/R and utility buttons. Max omits the gameplay controls for external controllers. All game windows preserve the 3:2 aspect ratio.
+
+| Device | Layout | Standard | Max |
+| --- | --- | --- | --- |
+| iPad mini 8 | Portrait + landscape | [Download](skins/Obsidian-GBA-Mini8.deltaskin?raw=true) | [Download](skins/Obsidian-GBA-Mini8-Max.deltaskin?raw=true) |
+| iPhone Duo (inner) | Portrait + landscape | [Download](skins/Obsidian-GBA-Duo-Inner.deltaskin?raw=true) | [Download](skins/Obsidian-GBA-Duo-Inner-Max.deltaskin?raw=true) |
+
+
+![iPad mini GBA layouts](previews/Obsidian-GBA-Mini8-Preview.png)
+
+![Duo inner GBA layouts](previews/Obsidian-GBA-Duo-Preview.png)
+
+
 ## Installation
 
 1. Download the appropriate `.deltaskin` file to your device.
@@ -80,7 +95,7 @@ python generate.py
 python -m unittest discover -s tests -v
 ```
 
-The generator writes to `build/skins/` and `build/previews/` by default; it does not overwrite the checked-in downloads. Use `--device mini` or `--device duo` to restrict the target, or `--output PATH` for a different destination. Regenerated skins match the checked-in manifests and artwork; ZIP/PDF metadata and font rasterization may vary across environments.
+The generator writes to `build/skins/` and `build/previews/` by default; it does not overwrite the checked-in downloads. Use `--device mini` or `--device duo` to restrict the target, `--system ds` or `--system gba` to select a console, or `--output PATH` for a different destination. Regenerated skins match the checked-in manifests and artwork; ZIP/PDF metadata and font rasterization may vary across environments.
 
 ## License
 
