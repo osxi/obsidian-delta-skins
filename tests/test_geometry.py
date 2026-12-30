@@ -40,10 +40,10 @@ class GeometryTests(unittest.TestCase):
                 orientations=next(iter(traits.values()))
                 self.assertEqual(set(archive.namelist()),{"info.json"}|{o+".pdf" for o in orientations})
                 self.assertEqual(len(archive.namelist()),len(set(archive.namelist())))
-                if system=="gba":
+                if system=="gba" or "-Landscape-" in path.stem:
                     self.assertEqual(set(orientations),{"portrait","landscape"})
                 else:
-                    self.assertEqual(set(orientations),{"landscape" if "-Landscape-" in path.stem else "portrait"})
+                    self.assertEqual(set(orientations),{"portrait"})
                 for orientation,rep in orientations.items():
                     with self.subTest(orientation=orientation):
                         w,h=(device.height,device.width) if orientation=="landscape" else (device.width,device.height)

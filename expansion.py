@@ -1,11 +1,8 @@
-"""Landscape DS and portrait/landscape GBA configurations.
-
-The original portrait DS pipeline stays unchanged. All additional layouts
-use the same seeded artwork renderer and independent Delta skin identifiers.
-"""
+"""Bundled DS and GBA configurations, with legacy portrait DS downloads retained."""
 from __future__ import annotations
 
 import io
+from copy import deepcopy
 import json
 from dataclasses import replace
 from pathlib import Path
@@ -193,6 +190,38 @@ def layout(device, orientation, system, maximum, mode="balanced"):
                 extendedEdges=ZERO,screens=screens,translucent=False)
 
 
+def ds_portrait(device, maximum, mode):
+    """Reuse the legacy portrait layout; align Duo Standard windows to the fold.
+
+    The 26-point gap is centered on y=445 in full-screen portrait.
+    Main uses the device-tested larger upper display. Balanced and Touch
+    share equal portrait windows so the existing control deck stays intact.
+    """
+    stem = device.maximum if maximum else device.touch
+    legacy = json.loads((ROOT / "layouts" / (stem + ".json")).read_text())
+    rep = deepcopy(representation(legacy))
+    if device.duo and not maximum:
+        top_width = 560 if mode == "main" else 432
+        top_height = top_width * 3 // 4
+        top = dict(x=(626-top_width)/2, y=432-top_height, width=top_width, height=top_height)
+        bottom = dict(x=97, y=458, width=432, height=324)
+        rep["screens"][0]["outputFrame"] = top
+        rep["screens"][1]["outputFrame"] = bottom
+        next(item for item in rep["items"] if item["inputs"] == TOUCH)["frame"] = deepcopy(bottom)
+    return rep
+
+
+def portrait_cache_key(device, maximum, mode):
+    """Repeated portrait profiles share the same rendered artwork."""
+    return (maximum, mode == "main" if device.duo and not maximum else False)
+
+
+def fold_preview_title(maximum, mode):
+    if maximum:
+        return "Max · all profiles"
+    return "Main · Standard" if mode == "main" else "Balanced / Touch · Standard"
+
+
 def config(device,system,maximum,mode):
     label_="Duo Inner" if device.duo else "Mini 8"
     suffix="Duo-Inner" if device.duo else "Mini8"
@@ -201,16 +230,17 @@ def config(device,system,maximum,mode):
         names={"balanced":"Balanced","main":"Main","touch":"Touch"}
         extra=names[mode]
         stem=f"Obsidian-DS-{suffix}-Landscape-{extra}"+("-Max" if maximum else "")
-        name=f"Obsidian DS · {label_} · Landscape {extra}"+(" Max" if maximum else "")
+        name=f"Obsidian DS · {label_} · {extra}"+(" Max" if maximum else "")
         ident=f"com.osxi.obsidian.ds.{device.name}.landscape.{mode}.{kind.lower()}"
-        orientations=["landscape"]
+        orientations=["portrait","landscape"]
     else:
         stem=f"Obsidian-GBA-{suffix}"+("-Max" if maximum else "")
         name=f"Obsidian GBA · {label_}"+(" Max" if maximum else "")
         ident=f"com.osxi.obsidian.gba.{device.name}.{kind.lower()}"
         orientations=["portrait","landscape"]
     family,traits=("iphone","inner") if device.duo else ("ipad","standard")
-    manifests={o:layout(device,o,system,maximum,mode) for o in orientations}
+    manifests={o:(ds_portrait(device,maximum,mode) if system=="ds" and o=="portrait"
+                  else layout(device,o,system,maximum,mode)) for o in orientations}
     return stem,dict(name=name,identifier=ident,gameTypeIdentifier=f"com.rileytestut.delta.game.{system}",debug=False,
                      representations={family:{traits:manifests}})
 
@@ -262,7 +292,7 @@ def build_expansion(device,output,system="all",write_layouts=False):
     skins,previews=output/"skins",output/"previews"
     skins.mkdir(parents=True,exist_ok=True)
     previews.mkdir(parents=True,exist_ok=True)
-    ds_previews=[]; gba_previews={}
+    ds_previews=[]; gba_previews={}; portrait_art={}; fold_previews={}
     for console,maximum,mode,stem,data in configurations(device,system):
         manifest=ROOT/"layouts"/(stem+".json")
         if write_layouts:
@@ -272,22 +302,39 @@ def build_expansion(device,output,system="all",write_layouts=False):
             # geometry definitions and manifests diverge.
             if json.loads(manifest.read_text())!=data:
                 raise ValueError(f"Layout manifest out of sync: {manifest}")
-        orientations=["landscape"] if console=="ds" else ["portrait","landscape"]
+        orientations=["portrait","landscape"]
         with ZipFile(skins/(stem+".deltaskin"),"w") as archive:
             zip_asset(archive,"info.json",json.dumps(data,indent=2,ensure_ascii=False).encode())
             for orientation in orientations:
                 d=replace(device,width=device.height,height=device.width) if orientation=="landscape" else device
-                renderer=Renderer(d)
-                image,screens=renderer.render(data,maximum,orientation)
-                zip_asset(archive,orientation+".pdf",pdf_asset(image,representation(data,orientation)))
-                preview=renderer.preview(image,screens)
-                if console=="ds":
+                cache_key = portrait_cache_key(device, maximum, mode) if console=="ds" and orientation=="portrait" else None
+                if cache_key is not None and cache_key in portrait_art:
+                    asset, preview = portrait_art[cache_key]
+                else:
+                    renderer=Renderer(d)
+                    if cache_key is not None and maximum:
+                        # The legacy Noir generator renders Standard first using
+                        # the same RNG. Preserve its Max portrait texture.
+                        legacy = json.loads((ROOT/"layouts"/(device.touch+".json")).read_text())
+                        renderer.render(legacy, False)
+                    image,screens=renderer.render(data,maximum,orientation)
+                    asset=pdf_asset(image,representation(data,orientation))
+                    preview=renderer.preview(image,screens)
+                    if cache_key is not None:
+                        portrait_art[cache_key] = (asset, preview)
+                zip_asset(archive,orientation+".pdf",asset)
+                if console=="ds" and orientation=="landscape":
                     title=mode.capitalize()+(" Max" if maximum else " · Standard")
                     ds_previews.append((title,preview))
-                else:
+                elif console=="ds" and device.duo:
+                    fold_previews[cache_key] = (fold_preview_title(maximum, mode), preview)
+                elif console=="gba":
                     gba_previews[(orientation,maximum)]=(("Max" if maximum else "Standard")+" · "+orientation.capitalize(),preview)
     suffix="Duo" if device.duo else "Mini8"
     if ds_previews: montage(ds_previews,previews/f"Obsidian-DS-{suffix}-Landscape-Preview.png",3)
+    if fold_previews:
+        montage([fold_previews[k] for k in ((False,False),(False,True),(True,False))],
+                previews/"Obsidian-DS-Duo-Fold-Portrait-Preview.png",3)
     if gba_previews:
         ordered=[gba_previews[(ori,max_)] for ori in ("portrait","landscape") for max_ in (False,True)]
         montage(ordered,previews/f"Obsidian-GBA-{suffix}-Preview.png",2)

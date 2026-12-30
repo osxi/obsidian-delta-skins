@@ -34,7 +34,7 @@ class ExpansionTests(unittest.TestCase):
             family, trait = ("iphone","inner") if device.duo else ("ipad","standard")
             self.assertEqual(set(data["representations"]), {family})
             self.assertEqual(set(data["representations"][family]), {trait})
-            orientations = {"landscape"} if system=="ds" else {"portrait","landscape"}
+            orientations = {"portrait","landscape"}
             self.assertEqual(set(data["representations"][family][trait]), orientations)
             self.assertEqual(set(skin.namelist()), {"info.json"} | {o+".pdf" for o in orientations})
             self.assertEqual(data["gameTypeIdentifier"], "com.rileytestut.delta.game."+system)
@@ -65,17 +65,32 @@ class ExpansionTests(unittest.TestCase):
                         self.assertEqual(len(touches),1)
                         self.assertEqual(touches[0]["frame"],rep["screens"][1]["outputFrame"])
                         self.assertEqual(touches[0]["extendedEdges"],ZERO)
-                        if mode=="balanced":
-                            self.assertEqual(screens[0][2:],screens[1][2:])
-                        elif mode=="main":
-                            self.assertGreater(screens[0][2],screens[1][2])
+                        if o=="landscape":
+                            if mode=="balanced":
+                                self.assertEqual(screens[0][2:],screens[1][2:])
+                            elif mode=="main":
+                                self.assertGreater(screens[0][2],screens[1][2])
+                            else:
+                                self.assertGreater(screens[1][2],screens[0][2])
                         else:
-                            self.assertGreater(screens[1][2],screens[0][2])
+                            legacy_stem=device.maximum if maximum else device.touch
+                            legacy=representation(json.loads((ROOT/"layouts"/(legacy_stem+".json")).read_text()))
+                            if device.duo and not maximum:
+                                # The approved fold trials preserve the physical
+                                # control deck and put the crease in the gap.
+                                top_width=560 if mode=="main" else 432
+                                top_height=top_width*3//4
+                                self.assertEqual(rep["screens"][0]["outputFrame"],dict(x=(626-top_width)/2,y=432-top_height,width=top_width,height=top_height))
+                                self.assertEqual(rep["screens"][1]["outputFrame"],dict(x=97,y=458,width=432,height=324))
+                                self.assertEqual([i for i in rep["items"] if i["inputs"]!=TOUCH],
+                                                 [i for i in legacy["items"] if i["inputs"]!=TOUCH])
+                            else:
+                                self.assertEqual(rep,legacy)
                     else:
                         self.assertFalse(touches)
                     buttons=[i for i in rep["items"] if isinstance(i["inputs"],list)]
                     directions=[i for i in rep["items"] if i["inputs"]==DIRECTIONS]
-                    required=BASE_INPUTS | ({"reverseScreens"} if system=="ds" else set())
+                    required=BASE_INPUTS | ({"reverseScreens"} if system=="ds" and o=="landscape" else set())
                     if not maximum:
                         required |= {"a","b","l","r"} | ({"x","y"} if system=="ds" else set())
                     self.assertEqual({i["inputs"][0] for i in buttons},required)

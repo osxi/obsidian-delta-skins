@@ -18,7 +18,7 @@ from zipfile import ZipFile
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
-from expansion import montage, pdf_asset, zip_asset
+from expansion import montage, pdf_asset, zip_asset, portrait_cache_key, fold_preview_title
 from generate import DEVICES, ROOT, Renderer, representation
 
 COLORWAY = "X-Ray"
@@ -320,7 +320,7 @@ def build_xray(output,system="all",sync_layouts=False,tone="regular",target_devi
     skins,previews=output/"skins",output/"previews"
     skins.mkdir(parents=True,exist_ok=True)
     previews.mkdir(parents=True,exist_ok=True)
-    groups={}
+    groups={}; portrait_art={}; fold_previews={}
     for stem,original in original_layouts(system):
         device=device_for(original)
         if target_device not in ("all",device.name):
@@ -334,22 +334,34 @@ def build_xray(output,system="all",sync_layouts=False,tone="regular",target_devi
             raise ValueError(f"Manifest does not match source layout: {path}")
         device=device_for(data)
         orientations=next(iter(next(iter(data["representations"].values())).values()))
+        bundled_ds = "-Landscape-" in stem
+        mode = next((m.lower() for m in ("Balanced","Main","Touch") if "-Landscape-"+m in stem), None)
         with ZipFile(skins/(variant+".deltaskin"),"w") as archive:
             zip_asset(archive,"info.json",json.dumps(data,indent=2,ensure_ascii=False).encode())
             for ori in orientations:
                 d=replace(device,width=device.height,height=device.width) if ori=="landscape" else device
-                renderer=(XRayDarkRenderer if tone=="dark" else XRayRenderer)(d)
-                image,screens=renderer.render(data,not standard,ori)
-                zip_asset(archive,ori+".pdf",pdf_asset(image,representation(data,ori)))
+                cache_key = (device.name, *portrait_cache_key(device, not standard, mode)) if bundled_ds and ori=="portrait" else None
+                if cache_key is not None and cache_key in portrait_art:
+                    asset, preview = portrait_art[cache_key]
+                else:
+                    renderer=(XRayDarkRenderer if tone=="dark" else XRayRenderer)(d)
+                    image,screens=renderer.render(data,not standard,ori)
+                    asset=pdf_asset(image,representation(data,ori))
+                    preview=renderer.preview(image,screens)
+                    if cache_key is not None:
+                        portrait_art[cache_key]=(asset,preview)
+                zip_asset(archive,ori+".pdf",asset)
+                if bundled_ds and ori=="portrait":
+                    if device.duo:
+                        fold_previews[cache_key[1:]]=(fold_preview_title(not standard,mode),preview)
+                    continue
                 kind="Standard" if standard else "Max"
                 console=data["gameTypeIdentifier"].rsplit(".",1)[-1].upper()
-                theme=ori.capitalize()
-                if console=="DS" and ori=="landscape":
-                    mode=next(m for m in ("Balanced","Main","Touch") if ("-Landscape-"+m) in stem)
-                    kind=f"{mode} · {kind}"
-                label=f"{kind} · {theme}" if console=="GBA" else kind
+                if bundled_ds and ori=="landscape":
+                    kind=f"{mode.capitalize()} · {kind}"
+                label=f"{kind} · {ori.capitalize()}" if console=="GBA" else kind
                 key=(device.name,console,ori)
-                groups.setdefault(key,[]).append((label,renderer.preview(image,screens)))
+                groups.setdefault(key,[]).append((label,preview))
         print(variant,flush=True)
     # Device and orientation headings belong to README; montage cells use
     # concise edition names, same style as the first colorway.
@@ -360,6 +372,10 @@ def build_xray(output,system="all",sync_layouts=False,tone="regular",target_devi
         prefix="Obsidian-XRay-Dark" if tone=="dark" else "Obsidian-XRay"
         name=f"{prefix}-{console}-{suffix}-{ori.capitalize()}-Preview.png"
         montage(images,previews/name,3 if len(images)==6 else 2)
+    if fold_previews:
+        prefix="Obsidian-XRay-Dark" if tone=="dark" else "Obsidian-XRay"
+        montage([fold_previews[k] for k in ((False,False),(False,True),(True,False))],
+                previews/f"{prefix}-DS-Duo-Fold-Portrait-Preview.png",3)
 
 
 if __name__=="__main__":
