@@ -4,9 +4,14 @@ Textured matte-black controller skins for the [Delta emulator](https://deltaemul
 
 Uncropped game screens, recessed bezels, graphite controls, and no unnecessary branding. **Standard** editions include on-screen gamepad controls; **Max** editions prioritize game display area for physical controllers.
 
+## Colorways
+
+- **Obsidian Noir** — the original matte-black skins below.
+- **[Obsidian X-Ray](XRAY.md)** — smoked translucent hardware artwork, with separate downloads for every layout. Includes the higher-contrast control treatment and a Duo GBA Dark pilot.
+
 ## Nintendo DS
 
-### Portrait (device-tested)
+### Portrait
 
 | Device | Layout | Standard (touch controls) | Max (controller) |
 | --- | --- | --- | --- |
@@ -22,7 +27,7 @@ Uncropped game screens, recessed bezels, graphite controls, and no unnecessary b
 
 ![Duo inner portrait layouts](previews/Obsidian-DS-Duo-Preview.png)
 
-### Landscape (new; device testing pending)
+### Landscape (automated validation)
 
 - **Balanced:** two equally sized screens.
 - **Main:** larger top display on the left, smaller touch display on the right.
@@ -50,7 +55,7 @@ Uncropped game screens, recessed bezels, graphite controls, and no unnecessary b
 All DS editions retain the lower touchscreen, Delta menu, Start, Select and fast-forward. The labeled windows in the previews are placeholders for the actual game.
 
 
-## Game Boy Advance (preview; device testing pending)
+## Game Boy Advance
 
 Each download supports **both portrait and landscape**. Standard has a D-pad, A/B, L/R and utility buttons. Max omits the gameplay controls for external controllers. All game windows preserve the 3:2 aspect ratio.
 
@@ -92,6 +97,10 @@ DS portrait geometry:
 Landscape geometry is documented in the corresponding previews and JSON manifests.
 
 These figures describe artwork and frame geometry against each device's physical resolution (1512 × 2316 and 1878 × 2670). Actual scaling can differ with Delta's rendering pipeline, system scaling, safe areas and emulator settings. Display area measures the rectangular game screens, not controls or bezels.
+
+## Validation
+
+The checked-in archives are verified against their manifests and checksums. An independent geometry test checks every shipped orientation, including extended touch targets, control-to-control separation, touch-screen correspondence and screen aspect ratio. The original DS portrait face-button clusters were slightly widened to eliminate overlapping rectangular targets; game screens, button sizes and other controls are unchanged. Initial DS portrait and Duo GBA X-Ray feedback came from real-device use; the revised DS portrait spacing and other untested combinations still need device testing.
 
 ## Build from source
 

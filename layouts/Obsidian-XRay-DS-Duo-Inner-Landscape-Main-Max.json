@@ -1,0 +1,163 @@
+{
+  "name": "Obsidian X-Ray DS · Duo Inner · Landscape Main Max",
+  "identifier": "com.osxi.obsidian.ds.duo.landscape.main.max.xray",
+  "gameTypeIdentifier": "com.rileytestut.delta.game.ds",
+  "debug": false,
+  "representations": {
+    "iphone": {
+      "inner": {
+        "landscape": {
+          "assets": {
+            "resizable": "landscape.pdf"
+          },
+          "items": [
+            {
+              "inputs": {
+                "x": "touchScreenX",
+                "y": "touchScreenY"
+              },
+              "frame": {
+                "x": 622.3333333333334,
+                "y": 26.666666666666668,
+                "width": 256.0,
+                "height": 192.0
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "select"
+              ],
+              "frame": {
+                "x": 312.6666666666667,
+                "y": 490.3333333333333,
+                "width": 70.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            },
+            {
+              "inputs": [
+                "menu"
+              ],
+              "frame": {
+                "x": 391.3333333333333,
+                "y": 490.3333333333333,
+                "width": 30.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "reverseScreens"
+              ],
+              "frame": {
+                "x": 430.0,
+                "y": 490.3333333333333,
+                "width": 30.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            },
+            {
+              "inputs": [
+                "toggleFastForward"
+              ],
+              "frame": {
+                "x": 468.6666666666667,
+                "y": 490.3333333333333,
+                "width": 30.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            },
+            {
+              "inputs": [
+                "start"
+              ],
+              "frame": {
+                "x": 507.3333333333333,
+                "y": 490.3333333333333,
+                "width": 70.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            }
+          ],
+          "mappingSize": {
+            "width": 890.0,
+            "height": 626.0
+          },
+          "extendedEdges": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "screens": [
+            {
+              "inputFrame": {
+                "x": 0,
+                "y": 0,
+                "width": 256,
+                "height": 192
+              },
+              "outputFrame": {
+                "x": 11.666666666666666,
+                "y": 26.666666666666668,
+                "width": 597.3333333333334,
+                "height": 448.0
+              }
+            },
+            {
+              "inputFrame": {
+                "x": 0,
+                "y": 192,
+                "width": 256,
+                "height": 192
+              },
+              "outputFrame": {
+                "x": 622.3333333333334,
+                "y": 26.666666666666668,
+                "width": 256.0,
+                "height": 192.0
+              }
+            }
+          ],
+          "translucent": false
+        }
+      }
+    }
+  }
+}
