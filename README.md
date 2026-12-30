@@ -4,6 +4,11 @@ Textured matte-black controller skins for the [Delta emulator](https://deltaemul
 
 Uncropped game screens, recessed bezels, graphite controls, and no unnecessary branding. **Standard** editions include on-screen gamepad controls; **Max** editions prioritize game display area for physical controllers.
 
+## Colorways
+
+- **Obsidian Noir** — the original matte-black skins below.
+- **[Obsidian X-Ray](XRAY.md)** — smoked translucent hardware artwork, with separate downloads for every layout. New colorway; device testing pending.
+
 ## Nintendo DS
 
 ### Portrait (device-tested)

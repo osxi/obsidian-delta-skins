@@ -1,0 +1,216 @@
+{
+  "name": "Obsidian X-Ray GBA · Duo Inner Max",
+  "identifier": "com.osxi.obsidian.gba.duo.max.xray",
+  "gameTypeIdentifier": "com.rileytestut.delta.game.gba",
+  "debug": false,
+  "representations": {
+    "iphone": {
+      "inner": {
+        "portrait": {
+          "assets": {
+            "resizable": "portrait.pdf"
+          },
+          "items": [
+            {
+              "inputs": [
+                "select"
+              ],
+              "frame": {
+                "x": 200.0,
+                "y": 641.3333333333334,
+                "width": 70.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            },
+            {
+              "inputs": [
+                "menu"
+              ],
+              "frame": {
+                "x": 278.6666666666667,
+                "y": 641.3333333333334,
+                "width": 30.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "toggleFastForward"
+              ],
+              "frame": {
+                "x": 317.3333333333333,
+                "y": 641.3333333333334,
+                "width": 30.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            },
+            {
+              "inputs": [
+                "start"
+              ],
+              "frame": {
+                "x": 356.0,
+                "y": 641.3333333333334,
+                "width": 70.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            }
+          ],
+          "mappingSize": {
+            "width": 626.0,
+            "height": 890.0
+          },
+          "extendedEdges": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "screens": [
+            {
+              "inputFrame": {
+                "x": 0,
+                "y": 0,
+                "width": 240,
+                "height": 160
+              },
+              "outputFrame": {
+                "x": 13.0,
+                "y": 221.66666666666666,
+                "width": 600.0,
+                "height": 400.0
+              }
+            }
+          ],
+          "translucent": false
+        },
+        "landscape": {
+          "assets": {
+            "resizable": "landscape.pdf"
+          },
+          "items": [
+            {
+              "inputs": [
+                "select"
+              ],
+              "frame": {
+                "x": 332.0,
+                "y": 588.6666666666666,
+                "width": 70.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            },
+            {
+              "inputs": [
+                "menu"
+              ],
+              "frame": {
+                "x": 410.6666666666667,
+                "y": 588.6666666666666,
+                "width": 30.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 0.0,
+                "bottom": 0.0,
+                "left": 0.0,
+                "right": 0.0
+              }
+            },
+            {
+              "inputs": [
+                "toggleFastForward"
+              ],
+              "frame": {
+                "x": 449.3333333333333,
+                "y": 588.6666666666666,
+                "width": 30.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            },
+            {
+              "inputs": [
+                "start"
+              ],
+              "frame": {
+                "x": 488.0,
+                "y": 588.6666666666666,
+                "width": 70.0,
+                "height": 27.333333333333332
+              },
+              "extendedEdges": {
+                "top": 1.0,
+                "bottom": 1.0,
+                "left": 1.0,
+                "right": 1.0
+              }
+            }
+          ],
+          "mappingSize": {
+            "width": 890.0,
+            "height": 626.0
+          },
+          "extendedEdges": {
+            "top": 0,
+            "bottom": 0,
+            "left": 0,
+            "right": 0
+          },
+          "screens": [
+            {
+              "inputFrame": {
+                "x": 0,
+                "y": 0,
+                "width": 240,
+                "height": 160
+              },
+              "outputFrame": {
+                "x": 25.0,
+                "y": 16.666666666666668,
+                "width": 840.0,
+                "height": 560.0
+              }
+            }
+          ],
+          "translucent": false
+        }
+      }
+    }
+  }
+}
