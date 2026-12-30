@@ -301,4 +301,4 @@ if __name__=="__main__":
     p.add_argument("--sync-layouts",action="store_true")
     args=p.parse_args()
     for device in DEVICES:
-        build_expansion(device,args.output,system="ds",write_layouts=args.sync_layouts)
+        build_expansion(device,args.output,write_layouts=args.sync_layouts)

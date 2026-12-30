@@ -248,7 +248,7 @@ def build(device, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--device",choices=["all","mini","duo"],default="all")
-    parser.add_argument("--system", choices=["ds"], default="ds")
+    parser.add_argument("--system", choices=["all","ds","gba"], default="all")
     parser.add_argument("--output",type=Path,default=ROOT/"build",
                         help="Output directory (default: build/; shipped skins are not overwritten)")
     args = parser.parse_args()

@@ -13,7 +13,7 @@ from expansion import configurations, build_expansion, ZERO, DIRECTIONS, TOUCH
 from generate import DEVICES, ROOT, representation
 from test_skins import bounds, screen_overlap, BASE_INPUTS
 
-SYSTEM = "ds"
+SYSTEM = "all"
 
 
 class ExpansionTests(unittest.TestCase):
