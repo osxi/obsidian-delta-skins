@@ -238,27 +238,58 @@ class XRayRenderer(Renderer):
         # Exact native orientation, preserving the original mapping pixel grid.
         return image.resize((self.device.width,self.device.height), Image.Resampling.LANCZOS)
 
-    def _translucent_cap(self, image, box, draw):
-        # Draw using the original button geometry and ink. Work in a cropped
-        # patch so controls can remain translucent while keeping readable text.
+    def _contrast_cap(self, image, box, draw):
+        """Separate the functional controls from the busy chassis layer.
+
+        Keep the original geometry but make the caps opaque, lift their
+        graphite surface and glyphs, and locally suppress hardware detail
+        in a feathered zone around the silhouette.
+        """
         x,y,w,h=box
-        margin=22
+        margin=42 if self.device.duo else 35
         left,top=max(0,x-margin),max(0,y-margin)
         right,bottom=min(image.width,x+w+margin),min(image.height,y+h+margin)
         layer=Image.new("RGBA",(right-left,bottom-top))
         draw(layer,(x-left,y-top,w,h))
         a=np.array(layer)
-        ink=np.max(a[:,:,:3],axis=2)>100
-        # Keep glyphs opaque, tint the housings only. Shadows retain their
-        # existing alpha, softened where light passes through smoked plastic.
-        a[:,:,3]=np.where(ink,a[:,:,3], np.uint8(a[:,:,3].astype(float)*.77))
+
+        # Local smoked backing: make rails, copper cables and screws recede
+        # only where they intersect the controls. No global loss of detail.
+        silhouette=Image.fromarray(np.uint8(a[:,:,3]==255)*255)
+        radius=15 if self.device.duo else 12
+        halo=silhouette.filter(ImageFilter.MaxFilter(2*radius+1))
+        halo=halo.filter(ImageFilter.GaussianBlur(8 if self.device.duo else 6))
+        backing=np.array(image.crop((left,top,right,bottom)))
+        opacity=np.asarray(halo,dtype=np.float32)/255
+        backing[:,:,:3]=np.uint8(backing[:,:,:3]*(1-.56*opacity[:,:,None]))
+        image.paste(Image.fromarray(backing),(left,top))
+
+        # A solid, subtly raised graphite face, silver-gray edges and
+        # bright neutral glyphs. Preserve shadows' alpha, without letting
+        # the components bleed through the opaque surfaces.
+        curve=np.interp(np.arange(256),
+            [0,8,16,28,35,41,53,58,135,157,173,255],
+            [0,9,22,46,60,79,100,113,205,222,233,255]).astype(np.uint8)
+        a[:,:,:3]=curve[a[:,:,:3]]
         image.alpha_composite(Image.fromarray(a),(left,top))
 
     def button(self,image,name,box,maximum):
-        self._translucent_cap(image,box,lambda layer,b: super(XRayRenderer,self).button(layer,name,b,maximum))
+        self._contrast_cap(image,box,lambda layer,b: super(XRayRenderer,self).button(layer,name,b,maximum))
 
     def dpad(self,image,box):
-        self._translucent_cap(image,box,lambda layer,b: super(XRayRenderer,self).dpad(layer,b))
+        self._contrast_cap(image,box,lambda layer,b: super(XRayRenderer,self).dpad(layer,b))
+
+
+class XRayDarkRenderer(XRayRenderer):
+    """Heavier smoke tint, applied only to the hardware layer."""
+    def base(self):
+        image=super().base()
+        pixels=np.asarray(image,dtype=np.float32)
+        rgb=pixels[:,:,:3]
+        neutral=rgb.mean(axis=2,keepdims=True)
+        rgb=(rgb*.72+neutral*.28)*np.array([.58,.62,.68])+2
+        pixels[:,:,:3]=np.clip(rgb,0,255)
+        return Image.fromarray(pixels.astype(np.uint8))
 
 
 def original_layouts(system="all"):
@@ -272,24 +303,29 @@ def original_layouts(system="all"):
         yield path.stem,data
 
 
-def colorway_config(stem,data):
+def colorway_config(stem,data,tone="regular"):
     new=copy.deepcopy(data)
-    new["identifier"]+=".xray"
-    new["name"]=new["name"].replace("Obsidian","Obsidian X-Ray",1)
-    return stem.replace("Obsidian-","Obsidian-XRay-",1),new
+    new["identifier"]+=".xray"+(".dark" if tone=="dark" else "")
+    name="Obsidian X-Ray Dark" if tone=="dark" else "Obsidian X-Ray"
+    prefix="Obsidian-XRay-Dark-" if tone=="dark" else "Obsidian-XRay-"
+    new["name"]=new["name"].replace("Obsidian",name,1)
+    return stem.replace("Obsidian-",prefix,1),new
 
 
 def device_for(data):
     return DEVICES[1] if "iphone" in data["representations"] else DEVICES[0]
 
 
-def build_xray(output,system="all",sync_layouts=False):
+def build_xray(output,system="all",sync_layouts=False,tone="regular",target_device="all"):
     skins,previews=output/"skins",output/"previews"
     skins.mkdir(parents=True,exist_ok=True)
     previews.mkdir(parents=True,exist_ok=True)
     groups={}
     for stem,original in original_layouts(system):
-        variant,data=colorway_config(stem,original)
+        device=device_for(original)
+        if target_device not in ("all",device.name):
+            continue
+        variant,data=colorway_config(stem,original,tone)
         standard=not stem.endswith("-Max")
         path=ROOT/"layouts"/(variant+".json")
         if sync_layouts:
@@ -302,7 +338,7 @@ def build_xray(output,system="all",sync_layouts=False):
             zip_asset(archive,"info.json",json.dumps(data,indent=2,ensure_ascii=False).encode())
             for ori in orientations:
                 d=replace(device,width=device.height,height=device.width) if ori=="landscape" else device
-                renderer=XRayRenderer(d)
+                renderer=(XRayDarkRenderer if tone=="dark" else XRayRenderer)(d)
                 image,screens=renderer.render(data,not standard,ori)
                 zip_asset(archive,ori+".pdf",pdf_asset(image,representation(data,ori)))
                 kind="Standard" if standard else "Max"
@@ -321,7 +357,8 @@ def build_xray(output,system="all",sync_layouts=False):
         order={"Balanced":0,"Main":1,"Touch":2}
         images.sort(key=lambda x: (("Max" in x[0]),order.get(x[0].split(" · ")[0],0)))
         suffix="Duo" if device=="duo" else "Mini8"
-        name=f"Obsidian-XRay-{console}-{suffix}-{ori.capitalize()}-Preview.png"
+        prefix="Obsidian-XRay-Dark" if tone=="dark" else "Obsidian-XRay"
+        name=f"{prefix}-{console}-{suffix}-{ori.capitalize()}-Preview.png"
         montage(images,previews/name,3 if len(images)==6 else 2)
 
 
@@ -330,5 +367,7 @@ if __name__=="__main__":
     parser.add_argument("--output",type=Path,default=ROOT/"build")
     parser.add_argument("--system",choices=["all","ds","gba"],default="all")
     parser.add_argument("--sync-layouts",action="store_true",help="Regenerate X-Ray manifests from original layouts")
+    parser.add_argument("--tone",choices=["regular","dark"],default="regular")
+    parser.add_argument("--device",choices=["all","mini","duo"],default="all")
     args=parser.parse_args()
-    build_xray(args.output,args.system,args.sync_layouts)
+    build_xray(args.output,args.system,args.sync_layouts,args.tone,args.device)
