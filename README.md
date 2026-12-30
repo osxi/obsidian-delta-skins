@@ -14,7 +14,11 @@ Uncropped game screens, recessed bezels, graphite controls, and no unnecessary b
 | iPhone Duo (inner) | Balanced | [Download](skins/Obsidian-DS-Duo-Inner.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Duo-Inner-Max.deltaskin?raw=true) |
 
 
+#### iPad mini 8 — portrait
+
 ![iPad mini portrait layouts](previews/Obsidian-DS-Preview.png)
+
+#### iPhone Duo inner display — portrait
 
 ![Duo inner portrait layouts](previews/Obsidian-DS-Duo-Preview.png)
 
@@ -35,7 +39,11 @@ Uncropped game screens, recessed bezels, graphite controls, and no unnecessary b
 | iPhone Duo (inner) | Touch | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Touch.deltaskin?raw=true) | [Download](skins/Obsidian-DS-Duo-Inner-Landscape-Touch-Max.deltaskin?raw=true) |
 
 
+#### iPad mini 8 — landscape
+
 ![iPad mini landscape layouts](previews/Obsidian-DS-Mini8-Landscape-Preview.png)
+
+#### iPhone Duo inner display — landscape
 
 ![Duo inner landscape layouts](previews/Obsidian-DS-Duo-Landscape-Preview.png)
 
@@ -52,7 +60,11 @@ Each download supports **both portrait and landscape**. Standard has a D-pad, A/
 | iPhone Duo (inner) | Portrait + landscape | [Download](skins/Obsidian-GBA-Duo-Inner.deltaskin?raw=true) | [Download](skins/Obsidian-GBA-Duo-Inner-Max.deltaskin?raw=true) |
 
 
+#### iPad mini 8
+
 ![iPad mini GBA layouts](previews/Obsidian-GBA-Mini8-Preview.png)
+
+#### iPhone Duo inner display
 
 ![Duo inner GBA layouts](previews/Obsidian-GBA-Duo-Preview.png)
 
