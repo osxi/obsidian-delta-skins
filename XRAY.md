@@ -2,7 +2,7 @@
 
 A smoked-black electronic chassis, visible graphite shielding, copper flex cables, battery cells, mounting screws, cameras and circuit boards beneath opaque, high-contrast graphite control surfaces. The original Noir screen positions, aspect ratios, touch mappings and utility controls are unchanged. X-Ray installs independently alongside Noir.
 
-**Preview release:** now includes the higher-contrast control treatment based on real-device feedback. The component artwork is locally subdued behind the controls; game windows and hitboxes are unchanged. Further device testing is welcome.
+**Validation:** includes the higher-contrast control treatment based on Duo GBA real-device feedback. The component artwork is locally subdued behind the controls. All shipped layouts pass the independent geometry audit. The Standard DS portrait A/Y buttons were moved outward slightly, on both Noir and X-Ray, to eliminate overlapping rectangular touch targets (screens and button sizes are unchanged). Other layouts retain their original mappings. Further device testing is welcome.
 
 The artwork is original procedural illustration informed by publicly described hardware components. It is **not** a teardown photograph, an exact engineering drawing, or a claim to depict every component's precise position. The device does not physically become transparent. The original aspect-ratio-preserving game windows necessarily conceal much of the artwork in Max layouts.
 
